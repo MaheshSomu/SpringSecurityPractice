@@ -43,4 +43,22 @@ public class JWTUtil {
     private boolean isTokenExpired(String token) {
         return extractClaims(token).getExpiration().before(new Date());
     }
+
+
+
+
+
+
+    // private final String SECRET="my-super-secret-key-that-is-long-enough-1234567890!@#";
+    // private final long EXPIRATION_TIME=1000*60*60;
+    // private final SecretKey key=Keys.hmacShaKeyFor(SECRET.getBytes());
+
+    // public String generateToken(String username){
+    //     return Jwts.builder()
+    //         .setSubject(username)
+    //         .setIssuedAt(new Date())
+    //         .setExpiration(new Date(System.currentTimeMillis()+EXPIRATION_TIME))
+    //         .signWith(key,SignatureAlgorithm.HS256)
+    //         .compact();
+    // }
 }

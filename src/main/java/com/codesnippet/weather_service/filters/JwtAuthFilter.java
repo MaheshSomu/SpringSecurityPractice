@@ -24,23 +24,56 @@ public class JwtAuthFilter extends OncePerRequestFilter {
     CustomUserDetailsService customUserDetailsService;
     @Override
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain) throws ServletException, IOException {
-        String authHeader = request.getHeader("Authorization");
-        String token = null;
-        String username = null;
+        String authHeader=request.getHeader("Authorization");
+        String token=null;
+        String username=null;
         if(authHeader!=null && authHeader.startsWith("Bearer ")){
-             token = authHeader.substring(7);
-             username = jwtUtil.extractUsername(token);
+            token=authHeader.substring(7);
+            username=jwtUtil.extractUsername(token);
         }
-
-        if(username != null && SecurityContextHolder.getContext().getAuthentication()==null){
-            UserDetails userDetails = customUserDetailsService.loadUserByUsername(username);
-
-           if( jwtUtil.validateToken(username,userDetails,token)){
-               UsernamePasswordAuthenticationToken authToken = new UsernamePasswordAuthenticationToken(userDetails, null, userDetails.getAuthorities());
-               authToken.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
-               SecurityContextHolder.getContext().setAuthentication(authToken);
-           }
+        if(username!=null && SecurityContextHolder.getContext().getAuthentication()==null){
+            UserDetails userDetails=customUserDetailsService.loadUserByUsername(username);
+            if(jwtUtil.validateToken(username, userDetails, token)){
+                UsernamePasswordAuthenticationToken authToken=new UsernamePasswordAuthenticationToken(userDetails,null,userDetails.getAuthorities());
+                authToken.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
+                SecurityContextHolder.getContext().setAuthentication(authToken);
+            }
         }
-        filterChain.doFilter(request,response);
+        
+        filterChain.doFilter(request, response);
     }
+
+
+
+
+
+
+
+
+    // @Autowired
+    // JWTUtil jwtUtil;
+    // @Autowired
+    // CustomUserDetailsService customUserDetailsService;
+    // @Override
+    // protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain) throws ServletException, IOException {
+    //     String authHeader = request.getHeader("Authorization");
+    //     String token = null;
+    //     String username = null;
+    //     if(authHeader!=null && authHeader.startsWith("Bearer ")){
+    //          token = authHeader.substring(7);
+    //          username = jwtUtil.extractUsername(token);
+    //     }
+
+    //     if(username != null && SecurityContextHolder.getContext().getAuthentication()==null){
+    //         UserDetails userDetails = customUserDetailsService.loadUserByUsername(username);
+
+    //        if( jwtUtil.validateToken(username,userDetails,token)){
+    //            UsernamePasswordAuthenticationToken authToken = new UsernamePasswordAuthenticationToken(userDetails, null, userDetails.getAuthorities());
+    //            authToken.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
+    //            SecurityContextHolder.getContext().setAuthentication(authToken);
+    //        }
+    //     }
+        // filterChain.doFilter(request,response);
+        
+    // }
 }

@@ -59,12 +59,20 @@ public class Users implements UserDetails {
 
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {
-        Set<SimpleGrantedAuthority> authorities = new HashSet<>();
+        // Set<SimpleGrantedAuthority> authorities = new HashSet<>();
+        // authorities.add(new SimpleGrantedAuthority("ROLE_"+role.name()));
+        // Set<SimpleGrantedAuthority> permissionAuthorities = role.getPermissions().stream().
+        //         map(permissions -> new SimpleGrantedAuthority(permissions.name()))
+        //         .collect(Collectors.toSet());
+        // authorities.addAll(permissionAuthorities);
+        
+        Set<SimpleGrantedAuthority> authorities=new HashSet<>();
         authorities.add(new SimpleGrantedAuthority("ROLE_"+role.name()));
-        Set<SimpleGrantedAuthority> permissionAuthorities = role.getPermissions().stream().
-                map(permissions -> new SimpleGrantedAuthority(permissions.name()))
-                .collect(Collectors.toSet());
+        Set<SimpleGrantedAuthority> permissionAuthorities=role.getPermissions().stream()
+                            .map(permissions -> new SimpleGrantedAuthority(permissions.name()))
+                            .collect(Collectors.toSet());
         authorities.addAll(permissionAuthorities);
+
         return authorities;
     }
 

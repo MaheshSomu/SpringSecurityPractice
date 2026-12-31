@@ -11,20 +11,37 @@ import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 public class AuthController {
+    // @Autowired
+    // AuthenticationManager authenticationManager;
+    // @Autowired
+    // JWTUtil jwtUtil;
+    // @PostMapping("/authenticate")
+    // public String generateToken(@RequestBody AuthRequest authRequest){
+    //     try {
+    //         authenticationManager.authenticate(
+    //                 new UsernamePasswordAuthenticationToken(authRequest.getUsername(), authRequest.getPassword()));
+
+    //         return jwtUtil.generateToken(authRequest.getUsername());
+
+    //     }catch (Exception e){
+    //         throw e;
+    //     }
+    // }
     @Autowired
-    AuthenticationManager authenticationManager;
+    AuthenticationManager authmanager;
     @Autowired
     JWTUtil jwtUtil;
     @PostMapping("/authenticate")
     public String generateToken(@RequestBody AuthRequest authRequest){
-        try {
-            authenticationManager.authenticate(
-                    new UsernamePasswordAuthenticationToken(authRequest.getUsername(), authRequest.getPassword()));
-
-            return jwtUtil.generateToken(authRequest.getUsername());
-
-        }catch (Exception e){
+        try{
+        authmanager.authenticate(
+            new UsernamePasswordAuthenticationToken(authRequest.getUsername(), authRequest.getPassword())
+        );
+        return jwtUtil.generateToken(authRequest.getUsername());
+        }
+        catch(Exception e){
             throw e;
         }
     }
 }
+
